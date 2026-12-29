@@ -6,7 +6,9 @@ configuration and finds the cameras whose person detector is decoding full-size 
 <picture>
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/img/device-dark-still.webp">
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/device-light-still.webp">
+  <source type="image/avif" media="(prefers-color-scheme: dark)" srcset="docs/img/device-dark.avif">
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/device-dark.webp">
+  <source type="image/avif" srcset="docs/img/device-light.avif">
   <img src="docs/img/device-light.webp" width="100%" alt="3D animation. A security camera on a brick wall sends video to a small open computer with a hard disk, a processor under a fan, and a monitor. First, every large 2560 by 1440 frame goes to the disk and also to the detector, which shrinks it. The processor glows orange and the monitor shows 80.0 ms of processor time per second of video. Then the large frames go to the disk only, small 640 by 360 frames go to the detector, the fan slows down and the monitor shows 4.9 ms. A person is still found in the picture.">
 </picture>
 
