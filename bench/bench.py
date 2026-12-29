@@ -1,7 +1,7 @@
 """How much processor time does each second of video cost the detector, on this machine?
 
     python3 bench/bench.py            measures and prints
-    python3 bench/bench.py --save     also writes bench/results.json, which the chart is drawn from
+    python3 bench/bench.py --save     also writes bench/results.json, the figures of the README
 
 Makes its own test video with ffmpeg (H.264, a moving pattern with noise), in a temporary folder of about 30 MB
 that is deleted at the end. Decodes in software, on one thread. Needs ffmpeg with libx264.
