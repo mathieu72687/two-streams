@@ -1,0 +1,12 @@
+# your own files hold addresses and passwords: never publish them
+/*.yml
+/*.yaml
+
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+build/
+.DS_Store
+.env*

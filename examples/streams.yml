@@ -1,0 +1,11 @@
+# What a Frigate config doesn't say: the size and frame rate each camera sends.
+# Copy them from the camera's own settings page, or ask ffprobe.
+cam_a:
+  main: 2560x1440@25
+  sub: {size: 640x360@10, path: "rtsp://viewer:{FRIGATE_CAM_PASSWORD}@192.0.2.11:554/sub"}
+cam_b:
+  main: 2048x1536@20
+  sub: {size: 800x600@10, path: "rtsp://viewer:{FRIGATE_CAM_PASSWORD}@192.0.2.12:554/sub"}
+cam_c:
+  main: 1920x1080@15
+  sub: 640x360@10

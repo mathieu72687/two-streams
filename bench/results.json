@@ -1,0 +1,39 @@
+{
+ "unit": "ms of processor time per second of video",
+ "seconds": 20,
+ "runs": 7,
+ "machine": "arm64",
+ "ffmpeg": "9.0.2",
+ "codec": "h264, software, 1 thread",
+ "streams": {
+  "main": {
+   "width": 2560,
+   "height": 1440,
+   "fps": 25,
+   "kbit_s": 5076
+  },
+  "sub": {
+   "width": 640,
+   "height": 360,
+   "fps": 10,
+   "kbit_s": 410
+  }
+ },
+ "jobs": {
+  "look_main": {
+   "median": 79.78,
+   "min": 78.53,
+   "max": 84.02
+  },
+  "look_sub": {
+   "median": 4.64,
+   "min": 4.54,
+   "max": 5.41
+  },
+  "record_main": {
+   "median": 0.25,
+   "min": 0.19,
+   "max": 0.32
+  }
+ }
+}

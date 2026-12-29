@@ -1,0 +1,61 @@
+# Invented cameras, on addresses reserved for documentation (192.0.2.x).
+mqtt:
+  enabled: false
+
+detect:
+  enabled: true
+  fps: 5
+
+go2rtc:
+  streams:
+    cam_b:
+      - rtsp://viewer:{FRIGATE_CAM_PASSWORD}@192.0.2.12:554/main
+      - "ffmpeg:cam_b#audio=opus"
+
+cameras:
+  # One stream does both jobs: it is decoded in full, then shrunk to 1280x720.
+  cam_a:
+    ffmpeg:
+      inputs:
+        - path: rtsp://viewer:{FRIGATE_CAM_PASSWORD}@192.0.2.11:554/main
+          roles: [detect, record]
+    detect:
+      width: 1280
+      height: 720
+    motion:
+      mask:
+        tree:
+          friendly_name: The tree that moves in the wind
+          coordinates: "60,40,400,30,430,330,250,380,50,340"
+
+  # It looks split in two, but both inputs open the same stream. The picture is 4:3, detect is 16:9.
+  cam_b:
+    ffmpeg:
+      inputs:
+        - path: rtsp://127.0.0.1:8554/cam_b
+          input_args: preset-rtsp-restream
+          roles: [record]
+        - path: rtsp://viewer:{FRIGATE_CAM_PASSWORD}@192.0.2.12:554/main
+          roles: [detect]
+    detect:
+      width: 1280
+      height: 720
+    objects:
+      filters:
+        person:
+          min_area: 4000
+
+  # Already right.
+  cam_c:
+    ffmpeg:
+      inputs:
+        - path: rtsp://viewer:{FRIGATE_CAM_PASSWORD}@192.0.2.13:554/main
+          roles: [record]
+        - path: rtsp://viewer:{FRIGATE_CAM_PASSWORD}@192.0.2.13:554/sub
+          roles: [detect]
+    detect:
+      width: 640
+      height: 360
+    zones:
+      path:
+        coordinates: "0.1,0.5,0.9,0.5,0.9,1,0.1,1"
